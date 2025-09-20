@@ -4,26 +4,18 @@ import "dotenv/config";
 import connectDB from "./configs/db.js";
 import { inngest, functions } from "./inngest/index.js";
 import { serve } from "inngest/express";
-<<<<<<< HEAD
 import { clerkMiddleware } from "@clerk/express";
-import userRouter from "./routes/userRoutes.js";
+import userRouter from "./routes/userRotes.js";
 import postRouter from "./routes/postRoutes.js";
 import storyRouter from "./routes/storyRoutes.js";
 import messageRouter from "./routes/messageRoutes.js";
-=======
-// import { clerkMiddleware } from "@clerk/express";
-// import userRouter from "./routes/userRotes.js";
-// import postRouter from "./routes/postRoutes.js";
-// import storyRouter from "./routes/storyRoutes.js";
-// import messageRouter from "./routes/messageRoutes.js";
->>>>>>> 66edea7a11a71244e050c84748c6e10973403b50
 
 const app = express();
+
 await connectDB();
 
 app.use(express.json());
 app.use(cors());
-
 app.use(clerkMiddleware());
 
 app.get("/", (req, res) => res.send("Server is running"));
